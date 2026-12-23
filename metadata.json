@@ -1,0 +1,6 @@
+{
+  "name": "AI Photo Studio",
+  "description": "Professional dark-mode AI photo editing studio with layers, masks, adjustments, identity preservation, and server-side Gemini image editing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
