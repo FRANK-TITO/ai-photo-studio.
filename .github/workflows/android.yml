@@ -7,32 +7,40 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get project source code
+      - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build web application
         run: npm run build
 
-      - name: Sync Android project
+      - name: Verify Android project
+        run: |
+          test -f android/gradlew
+          test -d android/app
+
+      - name: Sync Capacitor
         run: npx cap sync android
 
       - name: Build Android APK
@@ -46,3 +54,4 @@ jobs:
         with:
           name: AI-Photo-Studio-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
